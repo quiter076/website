@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Floral Joy — Собрать букет</title>
+
+    <link rel="stylesheet" href="css/main.css" />
+
+    <style>
+        /* Локальные стили только для конструктора */
+        .builder-page {
+            padding: 30px 0 60px;
+        }
+
+        .builder-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-color);
+            font-size: 34px;
+            margin: 10px 0 18px;
+            text-align: center;
+        }
+
+        .builder-subtitle {
+            text-align: center;
+            color: var(--light-text);
+            margin-bottom: 26px;
+        }
+
+        .builder-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .builder-panel {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 18px;
+        }
+
+        .flowers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .flower-card {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .flower-card__img {
+            height: 130px;
+            background: linear-gradient(135deg, rgba(140, 94, 127, 0.10), rgba(233, 166, 166, 0.18));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+        }
+
+        .flower-card__body {
+            padding: 12px;
+        }
+
+        .flower-card__title {
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 6px;
+        }
+
+        .flower-card__price {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .qty {
+            display: grid;
+            grid-template-columns: 36px 1fr 36px;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .qty button {
+            height: 36px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(140, 94, 127, 0.12);
+            color: var(--accent-color);
+            font-weight: 800;
+            transition: var(--transition);
+        }
+
+        .qty button:hover {
+            background: rgba(140, 94, 127, 0.20);
+        }
+
+        .qty input {
+            height: 36px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        .builder-row {
+            margin-top: 14px;
+        }
+
+        .builder-row label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .builder-row select,
+        .builder-row textarea {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 15px;
+        }
+
+        .builder-row textarea {
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        .summary-list {
+            margin-top: 10px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(233, 166, 166, 0.12);
+        }
+
+        .summary-item span:last-child {
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--accent-color);
+        }
+
+        .builder-actions {
+            display: grid;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn.btn-block {
+            width: 100%;
+        }
+
+        /* Красивее кнопка в модалке (использует твои переменные) */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 22px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(140, 94, 127, 0.30);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(140, 94, 127, 0.40);
+        }
+
+        .btn-secondary {
+            background: rgba(140, 94, 127, 0.10);
+            color: var(--accent-color);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 22px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(140, 94, 127, 0.16);
+        }
+
+        @media (max-width: 900px) {
+            .builder-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo" aria-label="Floral Joy"><span>Floral</span>Joy</a>
+
+                <nav class="main-nav" aria-label="Меню">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="bouquet-builder.html" class="active">Собрать букет</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li>
+                            <a href="cart.html" class="cart-icon" aria-label="Корзина">
+                                Корзина <span class="cart-count" aria-live="polite">0</span>
+                            </a>
+                        </li>
+                        <li><a href="#" id="order-call-btn">Заказать звонок</a></li>
+                    </ul>
+
+                    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню">
+                        <span></span><span></span><span></span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile menu (как в других страницах) -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="logo"><span>Floral</span>Joy</a>
+            <button class="mobile-menu-close" aria-label="Закрыть меню">&times;</button>
+        </div>
+
+        <div class="mobile-menu-content">
+            <ul class="mobile-nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="bouquet-builder.html" class="active">Собрать букет</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="cart.html">Корзина</a></li>
+                <li><a href="#" id="mobile-order-call">Заказать звонок</a></li>
+            </ul>
+
+            <div class="mobile-contacts">
+                <p>+7 (495) 123-45-67</p>
+                <p>info@floraljoy.ru</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="builder-page">
+        <div class="container">
+            <h1 class="builder-title">Собрать букет</h1>
+            <p class="builder-subtitle">Выберите цветы, упаковку и размер — цена посчитается автоматически.</p>
+
+            <div class="builder-grid">
+                <section class="builder-panel" aria-label="Выбор цветов">
+                    <h2 style="font-family:'Playfair Display', serif; color: var(--accent-color); margin-bottom: 10px;">
+                        Цветы</h2>
+                    <div id="flowers-grid" class="flowers-grid"></div>
+                </section>
+
+                <aside class="builder-panel" aria-label="Состав букета">
+                    <h2 style="font-family:'Playfair Display', serif; color: var(--accent-color); margin-bottom: 10px;">
+                        Ваш букет</h2>
+
+                    <div class="builder-row">
+                        <label for="wrap">Упаковка</label>
+                        <select id="wrap">
+                            <option value="paper">Крафт-бумага (+150 ₽)</option>
+                            <option value="film">Пленка (+100 ₽)</option>
+                            <option value="box">Коробка (+350 ₽)</option>
+                            <option value="none">Без упаковки (+0 ₽)</option>
+                        </select>
+                    </div>
+
+                    <div class="builder-row">
+                        <label for="size">Размер букета</label>
+                        <select id="size">
+                            <option value="S">S (без наценки)</option>
+                            <option value="M" selected>M (+10%)</option>
+                            <option value="L">L (+20%)</option>
+                        </select>
+                    </div>
+
+                    <div class="builder-row">
+                        <label for="note">Пожелания (лента, цвет, открытка)</label>
+                        <textarea id="note" placeholder="Например: белая лента, открытка «С днём рождения»"></textarea>
+                    </div>
+
+                    <div id="summary-list" class="summary-list" aria-live="polite"></div>
+
+                    <div class="summary-total">
+                        <span>Итого:</span>
+                        <span id="total">0 ₽</span>
+                    </div>
+
+                    <div class="builder-actions">
+                        <button id="clear" class="btn-secondary btn-block" type="button">Очистить</button>
+                        <button id="order" class="btn-primary btn-block" type="button">Оформить (заказать
+                            звонок)</button>
+                    </div>
+
+                    <p style="margin-top: 10px; color: var(--light-text); font-size: 13px;">
+                        Состав сохраняется в браузере.
+                    </p>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно заявки (использует твою структуру и main.js) -->
+    <div class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close" aria-label="Закрыть">&times;</button>
+            <div class="modal-content">
+                <h3 id="modal-title">Заказать звонок</h3>
+
+                <form id="callback-form">
+                    <div class="form-group">
+                        <label for="cb-name">Имя</label>
+                        <input type="text" id="cb-name" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cb-phone">Телефон</label>
+                        <input type="tel" id="cb-phone" inputmode="tel" placeholder="+7 (___) ___-__-__" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cb-bouquet">Состав букета</label>
+                        <textarea id="cb-bouquet" readonly
+                            style="width:100%; min-height:90px; padding:10px 12px; border:1px solid #ddd; border-radius:10px;"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <button class="scroll-to-top" aria-label="Наверх">↑</button>
+
+    <footer class="footer" aria-label="Подвал">
+        <div class="container">
+            <div class="copyright">© Floral Joy, 2025</div>
+        </div>
+    </footer>
+
+    <!-- Общий JS -->
+    <script src="js/main.js"></script>
+    <!-- JS конструктора -->
+    <script src="js/bouquet-builder.js"></script>
+</body>
+
+</html>

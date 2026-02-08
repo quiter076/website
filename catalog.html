@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Каталог — Floral Joy</title>
+    <link rel="stylesheet" href="/css/main.css">
+
+    <style>
+        .quick-view-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 3500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, .72);
+            padding: 18px;
+        }
+
+        .quick-view-overlay.active {
+            display: flex;
+        }
+
+        .quick-view-modal {
+            width: 100%;
+            max-width: 900px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 15px 60px rgba(0, 0, 0, .35);
+            position: relative;
+            max-height: 90vh;
+            overflow: auto;
+        }
+
+        .quick-view-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            border: none;
+            background: transparent;
+            font-size: 30px;
+            cursor: pointer;
+            color: #666;
+            z-index: 2;
+            line-height: 1;
+        }
+
+        .quick-view-body {
+            padding: 18px;
+            display: flex;
+            gap: 18px;
+        }
+
+        .quick-view-image {
+            width: 45%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #f3f3f3;
+            display: block;
+        }
+
+        .quick-view-info {
+            flex: 1;
+        }
+
+        .quick-view-title {
+            margin: 0 0 10px;
+        }
+
+        .quick-view-price {
+            margin: 0 0 14px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .quick-view-body {
+                flex-direction: column;
+            }
+
+            .quick-view-image {
+                width: 100%;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body data-page="catalog">
+    <header class="header">
+        <div class="container header-content">
+            <a class="logo" href="index.html"><span>Floral</span>Joy</a>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a class="active" href="catalog.html">Каталог</a></li>
+                    <li><a href="bouquet-builder.html">Собрать букет</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li>
+                        <a class="cart-icon" href="cart.html">Корзина
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" aria-expanded="false" aria-label="Открыть меню" type="button">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu-header">
+            <a class="logo" href="index.html"><span>Floral</span>Joy</a>
+            <button class="mobile-menu-close" type="button" aria-label="Закрыть меню">&times;</button>
+        </div>
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="cart.html">Корзина</a></li>
+            <li><a href="#" id="mobile-order-call">Заказать звонок</a></li>
+        </ul>
+        <div class="mobile-contacts">
+            <p>📞 +7 (495) 123-45-67</p>
+            <p>✉️ info@floraljoy.ru</p>
+        </div>
+    </div>
+
+    <main id="app">
+        <section class="catalog-header">
+            <div class="container">
+                <h1>Каталог букетов</h1>
+
+                <div class="catalog-controls">
+                    <div class="filter-options">
+                        <label for="cat">Категория:</label>
+                        <select id="cat" v-model="selectedCategory">
+                            <option value="all">Все</option>
+                            <option v-for="c in categories" :key="c" v-if="c !== 'all'" :value="c">{{ c }}</option>
+                        </select>
+                    </div>
+
+                    <div class="sort-options">
+                        <label for="sort">Сортировка:</label>
+                        <select id="sort" v-model="sortMode">
+                            <option value="default">По умолчанию</option>
+                            <option value="priceAsc">Цена: по возрастанию</option>
+                            <option value="priceDesc">Цена: по убыванию</option>
+                            <option value="nameAsc">Название: А-Я</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p style="text-align:center; margin-top: 12px;" v-if="loading">Загрузка товаров...</p>
+                <p style="text-align:center; margin-top: 12px; color:#b00020;" v-if="error">{{ error }}</p>
+            </div>
+        </section>
+
+        <section class="catalog-products">
+            <div class="container">
+                <div class="products-grid">
+                    <article class="product-card" v-for="p in filteredProducts" :key="p.id">
+                        <div class="product-img">
+                            <img :src="p.image" :alt="p.name" />
+                            <button class="quick-view-btn" type="button">Быстрый просмотр</button>
+                        </div>
+
+                        <h3 class="product-title">{{ p.name }}</h3>
+                        <p class="product-desc">{{ p.description }}</p>
+                        <p class="product-price">{{ formatMoney(p.price) }}</p>
+
+                        <button class="add-to-cart-btn" type="button" :data-product-id="p.id" @click="addToCart(p.id)">
+                            В корзину
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- callback modal -->
+    <div class="modal-overlay" aria-hidden="true" style="display:none;">
+        <div class="modal">
+            <button class="modal-close" type="button" aria-label="Закрыть">&times;</button>
+            <div class="modal-content">
+                <h3>Заказать звонок</h3>
+                <form id="callback-form">
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input type="text" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" required />
+                    </div>
+                    <button class="btn" type="submit">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- image viewer -->
+    <div class="image-modal-overlay" aria-hidden="true">
+        <div class="image-modal">
+            <button class="image-modal-close modal-close" type="button" aria-label="Закрыть">&times;</button>
+            <div class="image-modal-content">
+                <button class="image-prev" type="button" aria-label="Предыдущее">&#10094;</button>
+                <img class="modal-image" alt="" />
+                <button class="image-next" type="button" aria-label="Следующее">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="scroll-to-top" type="button" aria-label="Наверх">↑</button>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">© Floral Joy, 2025</div>
+        </div>
+    </footer>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="quick-view-overlay" id="quick-view-overlay" aria-hidden="true">
+        <div class="quick-view-modal" role="dialog" aria-modal="true" aria-label="Быстрый просмотр">
+            <button class="quick-view-close" type="button" aria-label="Закрыть">×</button>
+
+            <div class="quick-view-body">
+                <img class="quick-view-image" src="" alt="">
+
+                <div class="quick-view-info">
+                    <h3 class="quick-view-title"></h3>
+                    <p class="quick-view-price"></p>
+                    <div class="quick-view-actions">
+                        <button class="btn quick-view-add" type="button">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="quick-view-overlay" id="quick-view-overlay" aria-hidden="true">
+        <div class="quick-view-modal" role="dialog" aria-modal="true" aria-label="Быстрый просмотр">
+            <button class="quick-view-close" type="button" aria-label="Закрыть">×</button>
+
+            <div class="quick-view-body">
+                <img class="quick-view-image" src="" alt="">
+
+                <div class="quick-view-info">
+                    <h3 class="quick-view-title"></h3>
+                    <p class="quick-view-price"></p>
+
+                    <div class="quick-view-actions">
+                        <button class="btn quick-view-add" type="button">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="quick-view-overlay" id="quick-view-overlay" aria-hidden="true">
+        <div class="quick-view-modal" role="dialog" aria-modal="true" aria-label="Быстрый просмотр">
+            <button class="quick-view-close" type="button" aria-label="Закрыть">×</button>
+
+            <div class="quick-view-body">
+                <img class="quick-view-image" src="" alt="" />
+
+                <div class="quick-view-info">
+                    <h3 class="quick-view-title"></h3>
+                    <p class="quick-view-price"></p>
+
+                    <div class="quick-view-actions">
+                        <button class="btn quick-view-add" type="button">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- scripts -->
+    <script src="/js/main.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="/js/vue-components.js"></script>
+
+</body>
+</html>

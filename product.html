@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Букет роз в коробке - интернет-магазин цветов Floral Joy">
+    <meta name="keywords" content="розы в коробке, букет, заказать цветы, доставка цветов">
+    <title>Floral Joy - Букет роз в коробке</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo" aria-label="На главную страницу Floral Joy">
+                    <span>Floral</span> Joy
+                </a>
+                <nav class="main-nav" aria-label="Основное меню">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li>
+                            <a href="cart.html" class="cart-icon" aria-label="Корзина">
+                                <span>Корзина</span>
+                                <span class="cart-count" aria-live="polite">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="product-hero" aria-label="Товар">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Главная</a> &gt;
+                    <a href="catalog.html">Каталог</a> &gt;
+                    <span>Розы в коробке</span>
+                </div>
+                <div class="product-view">
+                    <div class="product-gallery">
+                        <div class="main-image">
+                            <img src="img/products/bouquet1.jpg" alt="Розы в элегантной коробке"
+                                id="main-product-image">
+                        </div>
+                        <div class="thumbnail-images">
+                            <img src="img/products/bouquet1.jpg" alt="Розы в элегантной коробке"
+                                class="thumbnail active">
+                            <img src="img/products/bouquet1-2.jpg" alt="Розы в коробке крупным планом"
+                                class="thumbnail">
+                            <img src="img/products/bouquet1-3.jpg" alt="Розы в коробке с подарком" class="thumbnail">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h1>Розы в коробке</h1>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="reviews-count">(12 отзывов)</span>
+                        </div>
+                        <p class="product-price">2 490 ₽</p>
+                        <p class="product-short-desc">Элегантная композиция из красных роз в стильной коробке ручной
+                            работы</p>
+
+                        <div class="product-options">
+                            <div class="option-group">
+                                <h3>Цвет коробки</h3>
+                                <div class="color-options">
+                                    <label class="color-option active">
+                                        <input type="radio" name="box-color" value="black" checked>
+                                        <span class="color-box black"></span>
+                                        <span>Черный</span>
+                                    </label>
+                                    <label class="color-option">
+                                        <input type="radio" name="box-color" value="white">
+                                        <span class="color-box white"></span>
+                                        <span>Белый</span>
+                                    </label>
+                                    <label class="color-option">
+                                        <input type="radio" name="box-color" value="pink">
+                                        <span class="color-box pink"></span>
+                                        <span>Розовый</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="option-group">
+                                <h3>Количество роз</h3>
+                                <div class="quantity-options">
+                                    <label class="quantity-option active">
+                                        <input type="radio" name="quantity" value="15" checked>
+                                        <span>15 шт.</span>
+                                    </label>
+                                    <label class="quantity-option">
+                                        <input type="radio" name="quantity" value="25">
+                                        <span>25 шт.</span>
+                                    </label>
+                                    <label class="quantity-option">
+                                        <input type="radio" name="quantity" value="35">
+                                        <span>35 шт.</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="option-group">
+                                <h3>Дополнительно</h3>
+                                <div class="addon-options">
+                                    <label class="addon-option">
+                                        <input type="checkbox" name="addon" value="chocolate">
+                                        <span>Шоколадка (+300 ₽)</span>
+                                    </label>
+                                    <label class="addon-option">
+                                        <input type="checkbox" name="addon" value="balloon">
+                                        <span>Шарик (+200 ₽)</span>
+                                    </label>
+                                    <label class="addon-option">
+                                        <input type="checkbox" name="addon" value="card">
+                                        <span>Открытка (+100 ₽)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" data-product-id="1" aria-label="Добавить в корзину">
+                                Добавить в корзину
+                            </button>
+                            <button class="buy-now-btn" aria-label="Купить в один клик">
+                                Купить в один клик
+                            </button>
+                        </div>
+
+                        <div class="product-delivery">
+                            <h3>Доставка</h3>
+                            <p>Бесплатная доставка при заказе от 3000 ₽</p>
+                            <p>Стоимость доставки: 300 ₽</p>
+                            <p>Время доставки: от 2 часов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-description" aria-label="Описание товара">
+            <div class="container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="description">Описание</button>
+                    <button class="tab-btn" data-tab="composition">Состав</button>
+                    <button class="tab-btn" data-tab="delivery">Доставка</button>
+                    <button class="tab-btn" data-tab="reviews">Отзывы</button>
+                </div>
+
+                <div class="tab-content active" id="description">
+                    <h2>Роскошные розы в элегантной коробке</h2>
+                    <p>Этот великолепный букет в коробке станет идеальным подарком для любого повода. Созданный из
+                        отборных красных роз сорта "Экватор", букет порадует своей свежестью и долговечностью.</p>
+                    <p>Коробка выполнена из высококачественного картона с внутренним покрытием флизелином, что
+                        обеспечивает сохранность цветов и их питание водой. Упаковка украшена атласной лентой и может
+                        быть дополнена шоколадом, мягким подарком или открыткой с вашим сообщением.</p>
+                    <p>Букет в коробке - современный и стильный способ подарить цветы, который точно оставит
+                        неизгладимое впечатление!</p>
+
+                    <div class="product-highlights">
+                        <h3>Особенности:</h3>
+                        <ul>
+                            <li>Свежие цветы с гарантией качества 7 дней</li>
+                            <li>Бесплатная упаковка и открытка</li>
+                            <li>Возможность выбрать цвет коробки</li>
+                            <li>Точный срок доставки</li>
+                            <li>Подарок к букету (шоколад, шарик, игрушка)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="composition" style="display: none;">
+                    <h2>Состав букета</h2>
+                    <ul class="composition-list">
+                        <li>Красные розы сорта "Экватор" - 15 шт.</li>
+                        <li>Декоративная зелень - эвкалипт, рускус</li>
+                        <li>Коробка из дизайнерского картона - черный цвет</li>
+                        <li>Атласная лента</li>
+                        <li>Упаковочная сетка для сохранения формы букета</li>
+                        <li>Флористическая губка для питания цветов</li>
+                        <li>Питательный раствор для продления срока жизни цветов</li>
+                    </ul>
+                    <div class="care-instructions">
+                        <h3>Рекомендации по уходу:</h3>
+                        <p>Чтобы букет радовал вас как можно дольше, следуйте этим простым рекомендациям:</p>
+                        <ul>
+                            <li>Не вынимайте цветы из коробки</li>
+                            <li>Периодически (каждые 2-3 дня) добавляйте воду в губку через отверстия в дне коробки</li>
+                            <li>Держите букет в прохладном месте, вдали от прямых солнечных лучей</li>
+                            <li>Избегайте сквозняков и отопительных приборов</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="delivery" style="display: none;">
+                    <h2>Условия доставки</h2>
+                    <div class="delivery-info">
+                        <h3>Стоимость доставки</h3>
+                        <p>300 ₽ по городу</p>
+                        <p>Бесплатно при заказе от 3000 ₽</p>
+
+                        <h3>Время доставки</h3>
+                        <p>Ежедневно с 9:00 до 21:00</p>
+                        <p>Точное время согласовывается с менеджером</p>
+
+                        <h3>Способы оплаты</h3>
+                        <ul>
+                            <li>Оплата картой онлайн при оформлении заказа</li>
+                            <li>Оплата наличными курьеру</li>
+                            <li>Оплата по QR-коду</li>
+                            <li>Безналичный расчет для юр. лиц</li>
+                        </ul>
+
+                        <h3>Гарантии</h3>
+                        <p>Если по каким-то причинам вам не понравился букет, мы заменим его или вернем деньги в течение
+                            24 часов с момента доставки.</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="reviews" style="display: none;">
+                    <h2>Отзывы покупателей</h2>
+                    <div class="reviews-container">
+                        <div class="review">
+                            <div class="review-header">
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">15 декабря 2025</span>
+                            </div>
+                            <h4 class="reviewer-name">Анна К.</h4>
+                            <p class="review-text">Заказывала букет для мамы на день рождения. Цветы были очень свежие,
+                                красиво упакованы. Мама в восторге! Доставили точно в указанное время. Обязательно
+                                обращусь еще.</p>
+                        </div>
+                        <div class="review">
+                            <div class="review-header">
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">10 декабря 2025</span>
+                            </div>
+                            <h4 class="reviewer-name">Михаил П.</h4>
+                            <p class="review-text">Подарил букет девушке на годовщину. Очень понравилось качество цветов
+                                и упаковка. Девушка была в восторге, говорит что еще ни разу не получала такой красивый
+                                букет. Спасибо за вашу работу!</p>
+                        </div>
+                        <div class="review">
+                            <div class="review-header">
+                                <div class="stars">★★★★☆</div>
+                                <span class="review-date">3 декабря 2025</span>
+                            </div>
+                            <h4 class="reviewer-name">Екатерина В.</h4>
+                            <p class="review-text">Красивый букет, свежие цветы. Единственное, доставили на полчаса
+                                позже указанного времени, но предупредили заранее. Цветы стоят уже неделю и выглядят
+                                отлично.</p>
+                        </div>
+                    </div>
+
+                    <div class="add-review">
+                        <h3>Оставить отзыв</h3>
+                        <form class="review-form">
+                            <div class="form-group">
+                                <label for="review-name">Ваше имя:</label>
+                                <input type="text" id="review-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="review-rating">Оценка:</label>
+                                <div class="rating-input">
+                                    <input type="radio" id="star5" name="rating" value="5" checked>
+                                    <label for="star5">★★★★★</label>
+                                    <input type="radio" id="star4" name="rating" value="4">
+                                    <label for="star4">★★★★</label>
+                                    <input type="radio" id="star3" name="rating" value="3">
+                                    <label for="star3">★★★</label>
+                                    <input type="radio" id="star2" name="rating" value="2">
+                                    <label for="star2">★★</label>
+                                    <input type="radio" id="star1" name="rating" value="1">
+                                    <label for="star1">★</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="review-text">Ваш отзыв:</label>
+                                <textarea id="review-text" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Отправить отзыв</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="related-products" aria-label="Похожие товары">
+            <div class="container">
+                <h2>Вам также могут понравиться</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="img/products/bouquet2.jpg" alt="Букет с пионами и эустомами">
+                            <button class="quick-view-btn" data-product-id="2">Быстрый просмотр</button>
+                        </div>
+                        <h3 class="product-title">Букет с пионами</h3>
+                        <p class="product-price">3 890 ₽</p>
+                        <button class="add-to-cart-btn" data-product-id="2" aria-label="Добавить в корзину">В
+                            корзину</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="img/products/bouquet3.jpg" alt="Монобукет из желтых тюльпанов">
+                            <button class="quick-view-btn" data-product-id="3">Быстрый просмотр</button>
+                        </div>
+                        <h3 class="product-title">Монобукет из тюльпанов</h3>
+                        <p class="product-price">1 990 ₽</p>
+                        <button class="add-to-cart-btn" data-product-id="3" aria-label="Добавить в корзину">В
+                            корзину</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="img/products/bouquet5.jpg" alt="Букет из белых и красных роз">
+                            <button class="quick-view-btn" data-product-id="5">Быстрый просмотр</button>
+                        </div>
+                        <h3 class="product-title">Классический букет роз</h3>
+                        <p class="product-price">3 190 ₽</p>
+                        <button class="add-to-cart-btn" data-product-id="5" aria-label="Добавить в корзину">В
+                            корзину</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" aria-label="Подвал сайта">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Floral Joy</h3>
+                    <p>Лучшие цветы и букеты с доставкой по городу. Работаем с 2015 года.</p>
+                    <div class="social-links" aria-label="Социальные сети">
+                        <a href="#" aria-label="WhatsApp">📱</a>
+                        <a href="#" aria-label="Email">📧</a>
+                        <a href="#" aria-label="Instagram">📸</a>
+                        <a href="#" aria-label="Telegram">💬</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Меню</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="cart.html">Корзина</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Каталог</h3>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html">Букеты</a></li>
+                        <li><a href="catalog.html">Цветы в коробках</a></li>
+                        <li><a href="catalog.html">Свадебные букеты</a></li>
+                        <li><a href="catalog.html">Подарки к цветам</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Контакты</h3>
+                    <ul class="contact-info">
+                        <li>📞 +7 (495) 123-45-67</li>
+                        <li>✉️ info@floraljoy.ru</li>
+                        <li>🕒 Ежедневно с 9:00 до 21:00</li>
+                        <li>📍 г. Москва, ул. Цветочная, 10</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© Floral Joy 2025. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-to-top" aria-label="Вернуться наверх">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <!-- Модальное окно для заказа звонка -->
+    <div class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close" aria-label="Закрыть">&times;</button>
+            <div class="modal-content">
+                <h3 id="modal-title">Заказать обратный звонок</h3>
+                <form id="callback-form">
+                    <div class="form-group">
+                        <label for="name">Ваше имя:</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон:</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Удобное время для звонка:</label>
+                        <select id="time">
+                            <option>Сейчас</option>
+                            <option>Через 30 минут</option>
+                            <option>Через 1 час</option>
+                            <option>Завтра</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Заказать звонок</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для просмотра изображений -->
+    <div class="image-modal-overlay" aria-hidden="true">
+        <div class="image-modal" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+            <button class="modal-close image-modal-close" aria-label="Закрыть">&times;</button>
+            <div class="image-modal-content">
+                <button class="image-prev" aria-label="Предыдущее изображение">
+                    <<< /button>
+                        <img src="" alt="" class="modal-image">
+                        <button class="image-next" aria-label="Следующее изображение">></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="logo">Floral<span>Joy</span></a>
+            <button class="mobile-menu-close" aria-label="Закрыть меню">&times;</button>
+        </div>
+        <div class="mobile-menu-content">
+            <ul class="mobile-nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="cart.html">Корзина</a></li>
+                <li><a href="#" id="mobile-order-call">Заказать звонок</a></li>
+            </ul>
+            <div class="mobile-contacts">
+                <p>📞 +7 (495) 123-45-67</p>
+                <p>✉️ info@floraljoy.ru</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Скрипт для страницы товара
+        document.addEventListener('DOMContentLoaded', function () {
+            // Переключение изображений в галерее
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            const mainImage = document.getElementById('main-product-image');
+
+            thumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', function () {
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    mainImage.src = this.src;
+                });
+            });
+
+            // Переключение вкладок
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const tabId = this.getAttribute('data-tab');
+
+                    // Убираем активный класс у всех кнопок
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    // Добавляем активный класс текущей кнопке
+                    this.classList.add('active');
+
+                    // Скрываем все содержимое вкладок
+                    tabContents.forEach(content => {
+                        content.style.display = 'none';
+                        content.classList.remove('active');
+                    });
+
+                    // Показываем содержимое выбранной вкладки
+                    const activeTab = document.getElementById(tabId);
+                    activeTab.style.display = 'block';
+                    activeTab.classList.add('active');
+                });
+            });
+
+            // Форма отзыва
+            const reviewForm = document.querySelector('.review-form');
+            if (reviewForm) {
+                reviewForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    // Здесь можно добавить отправку отзыва на сервер
+                    alert('Спасибо за ваш отзыв! Он будет опубликован после модерации.');
+                    reviewForm.reset();
+                });
+            }
+        });
+    </script>
+    <script src="js/main.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="js/vue-components.js"></script>
+
+</body>
+
+</html>

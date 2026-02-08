@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Корзина — Floral Joy</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body data-page="cart">
+    <header class="header">
+        <div class="container header-content">
+            <a class="logo" href="index.html"><span>Floral</span>Joy</a>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="bouquet-builder.html">Собрать букет</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li>
+                        <a class="cart-icon active" href="cart.html">Корзина
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" aria-expanded="false" aria-label="Открыть меню" type="button">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu-header">
+            <a class="logo" href="index.html"><span>Floral</span>Joy</a>
+            <button class="mobile-menu-close" type="button" aria-label="Закрыть меню">&times;</button>
+        </div>
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="cart.html">Корзина</a></li>
+            <li><a href="#" id="mobile-order-call">Заказать звонок</a></li>
+        </ul>
+        <div class="mobile-contacts">
+            <p>📞 +7 (495) 123-45-67</p>
+            <p>✉️ info@floraljoy.ru</p>
+        </div>
+    </div>
+
+    <main id="app">
+        <section class="catalog-header">
+            <div class="container">
+                <h1>Корзина</h1>
+            </div>
+        </section>
+
+        <section class="catalog-products">
+            <div class="container">
+                <p v-if="loading" style="text-align:center;">Загрузка...</p>
+                <p v-if="error" style="text-align:center; color:#b00020;">{{ error }}</p>
+
+                <div v-if="cartCount === 0" style="background:#fff; padding:20px; border-radius:8px;">
+                    Корзина пуста. <a href="catalog.html">Перейти в каталог</a>
+                </div>
+
+                <div v-else style="display:grid; grid-template-columns: 1fr; gap: 20px;">
+                    <div v-for="item in cartItems" :key="item.id"
+                        style="background:#fff; padding:20px; border-radius:8px;">
+                        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+                            <img v-if="getProduct(item.id)" :src="getProduct(item.id).image"
+                                :alt="getProduct(item.id).name"
+                                style="width:120px; height:120px; object-fit:cover; border-radius:8px;" />
+                            <div style="flex:1;">
+                                <div style="font-weight:700; color: var(--accent-color);">
+                                    {{ getProduct(item.id) ? getProduct(item.id).name : ('Товар #' + item.id) }}
+                                </div>
+                                <div style="margin-top:6px; color: var(--primary-color); font-weight:700;">
+                                    {{ getProduct(item.id) ? formatMoney(getProduct(item.id).price) : '' }}
+                                </div>
+
+                                <div style="margin-top:12px; display:flex; gap:10px; align-items:center;">
+                                    <button type="button" class="pagination-btn"
+                                        @click="changeQty(item.id, -1)">−</button>
+                                    <span style="min-width:40px; text-align:center;">{{ item.quantity }}</span>
+                                    <button type="button" class="pagination-btn"
+                                        @click="changeQty(item.id, 1)">+</button>
+
+                                    <button type="button" class="pagination-btn" @click="removeFromCart(item.id)"
+                                        style="margin-left:auto;">
+                                        Удалить
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background:#fff; padding:20px; border-radius:8px;">
+                        <h3 style="margin-bottom:12px; color: var(--accent-color);">Сумма заказа</h3>
+                        <div>Товары: <b>{{ formatMoney(cartSubtotal) }}</b></div>
+                        <div>Доставка: <b>{{ formatMoney(shippingCost) }}</b></div>
+                        <div v-if="discount > 0">Скидка: <b>-{{ formatMoney(discount) }}</b></div>
+                        <div style="margin-top:10px; font-size: 18px;">
+                            Итого: <b>{{ formatMoney(total) }}</b>
+                        </div>
+
+                        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+                            <a class="pagination-btn next-page" href="checkout.html"
+                                style="text-decoration:none;">Оформить заказ</a>
+                            <button class="pagination-btn" type="button" @click="clearCart()">Очистить корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- callback modal -->
+    <div class="modal-overlay" aria-hidden="true" style="display:none;">
+        <div class="modal">
+            <button class="modal-close" type="button" aria-label="Закрыть">&times;</button>
+            <div class="modal-content">
+                <h3>Заказать звонок</h3>
+                <form id="callback-form">
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input type="text" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" required />
+                    </div>
+                    <button class="btn" type="submit">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="image-modal-overlay" aria-hidden="true">
+        <div class="image-modal">
+            <button class="image-modal-close modal-close" type="button" aria-label="Закрыть">&times;</button>
+            <div class="image-modal-content">
+                <button class="image-prev" type="button" aria-label="Предыдущее">&#10094;</button>
+                <img class="modal-image" alt="" />
+                <button class="image-next" type="button" aria-label="Следующее">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="scroll-to-top" type="button" aria-label="Наверх">↑</button>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">© Floral Joy, 2025</div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="/js/vue-components.js"></script>
+
+
+</body>
+
+</html>

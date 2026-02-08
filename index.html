@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Floral Joy — Магазин цветов</title>
+
+    <link rel="stylesheet" href="/css/main.css" />
+</head>
+
+<body data-page="home">
+    <header class="header">
+        <div class="container header-content">
+            <a class="logo" href="/index.html"><span>Floral</span>Joy</a>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="/index.html" class="active">Главная</a></li>
+                    <li><a href="/catalog.html">Каталог</a></li>
+                    <li><a href="bouquet-builder.html">Собрать букет</a></li>
+                    <li><a href="/about.html">О нас</a></li>
+                    <li>
+                        <a class="cart-icon" href="/cart.html">Корзина
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                    <li><a href="#" id="order-call-btn">Заказать звонок</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" aria-expanded="false" aria-label="Открыть меню" type="button">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu-header">
+            <a class="logo" href="/index.html"><span>Floral</span>Joy</a>
+            <button class="mobile-menu-close" type="button" aria-label="Закрыть меню">&times;</button>
+        </div>
+
+        <ul class="mobile-nav-list">
+            <li><a href="/index.html">Главная</a></li>
+            <li><a href="/catalog.html">Каталог</a></li>
+            <li><a href="/about.html">О нас</a></li>
+            <li><a href="/cart.html">Корзина</a></li>
+            <li><a href="#" id="mobile-order-call">Заказать звонок</a></li>
+        </ul>
+
+        <div class="mobile-contacts">
+            <p>📞 +7 (495) 123-45-67</p>
+            <p>✉️ info@floraljoy.ru</p>
+        </div>
+    </div>
+
+    <main>
+        <!-- Слайдер -->
+        <section class="hero-slider" aria-label="Слайдер акций">
+            <div class="slider-container">
+                <div class="slides" role="region" aria-label="Слайды">
+                    <div class="slide active" aria-label="Слайд 1 из 3">
+                        <img src="/img/slider/slide1.jpg" alt="Роскошные букеты красных роз в коробке">
+                        <div class="slide-content">
+                            <h2>Элегантные букеты на любой повод</h2>
+                            <p>Идеальные композиции для ваших близких</p>
+                            <a href="/catalog.html" class="btn">Выбрать букет</a>
+                        </div>
+                    </div>
+
+                    <div class="slide" aria-label="Слайд 2 из 3">
+                        <img src="/img/slider/slide2.jpg" alt="Свадебные композиции">
+                        <div class="slide-content">
+                            <h2>Свадебные композиции</h2>
+                            <p>Подарите своему дню особое настроение</p>
+                            <a href="/catalog.html" class="btn">Свадебные букеты</a>
+                        </div>
+                    </div>
+
+                    <div class="slide" aria-label="Слайд 3 из 3">
+                        <img src="/img/slider/slide3.jpg" alt="Букеты из полевых цветов">
+                        <div class="slide-content">
+                            <h2>Букеты из полевых цветов</h2>
+                            <p>Свежесть природы в каждом цветке</p>
+                            <a href="/catalog.html" class="btn">Полевые композиции</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Навигация слайдера (ВАЖНО: всё внутри .slider-container) -->
+                <button class="prev-slide" type="button" aria-label="Предыдущий слайд">&#10094;</button>
+
+                <div class="slider-dots">
+                    <span class="dot active" role="button" tabindex="0" aria-label="Слайд 1"></span>
+                    <span class="dot" role="button" tabindex="0" aria-label="Слайд 2"></span>
+                    <span class="dot" role="button" tabindex="0" aria-label="Слайд 3"></span>
+                </div>
+
+                <div class="slider-counter" aria-hidden="true">
+                    <span class="current-slide">1</span>/<span class="total-slides">3</span>
+                </div>
+
+                <button class="next-slide" type="button" aria-label="Следующий слайд">&#10095;</button>
+            </div>
+        </section>
+
+        <!-- Почему выбирают нас -->
+        <section class="features" aria-label="Наши преимущества">
+            <div class="container">
+                <h2>Почему выбирают нас</h2>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🚚</div>
+                        <h3>Бесплатная доставка</h3>
+                        <p>При заказе от 3000 рублей</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🌸</div>
+                        <h3>Свежие цветы</h3>
+                        <p>Ежедневная доставка от проверенных поставщиков</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎁</div>
+                        <h3>Подарочная упаковка</h3>
+                        <p>Бесплатно к каждому заказу</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">💯</div>
+                        <h3>Гарантия качества</h3>
+                        <p>Замена в течение 24 часов</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Популярные букеты -->
+        <section class="catalog-products" aria-label="Популярные букеты">
+            <div class="container">
+                <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px;">
+                    <h2 style="font-family:'Playfair Display', serif; color: var(--accent-color);">Популярные букеты
+                    </h2>
+                    <a href="/catalog.html" style="text-decoration:none; color: var(--primary-color);">Смотреть все</a>
+                </div>
+
+                <div class="products-grid" style="margin-top: 20px;">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="/img/bouquet1.jpg" alt="Розы в коробке">
+                            <button class="quick-view-btn" type="button">Быстрый просмотр</button>
+                        </div>
+                        <div class="product-title">Розы в коробке</div>
+                        <div class="product-price">2 490 ₽</div>
+                        <button class="add-to-cart-btn" type="button" data-product-id="1">В корзину</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="/img/bouquet2.jpg" alt="Букет с пионами">
+                            <button class="quick-view-btn" type="button">Быстрый просмотр</button>
+                        </div>
+                        <div class="product-title">Букет с пионами</div>
+                        <div class="product-price">3 890 ₽</div>
+                        <button class="add-to-cart-btn" type="button" data-product-id="2">В корзину</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="/img/bouquet3.jpg" alt="Монобукет из тюльпанов">
+                            <button class="quick-view-btn" type="button">Быстрый просмотр</button>
+                        </div>
+                        <div class="product-title">Монобукет из тюльпанов</div>
+                        <div class="product-price">1 990 ₽</div>
+                        <button class="add-to-cart-btn" type="button" data-product-id="3">В корзину</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="/img/bouquet4.jpg" alt="Букет в шляпной коробке">
+                            <button class="quick-view-btn" type="button">Быстрый просмотр</button>
+                        </div>
+                        <div class="product-title">Букет в шляпной коробке</div>
+                        <div class="product-price">4 290 ₽</div>
+                        <button class="add-to-cart-btn" type="button" data-product-id="4">В корзину</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Заявка -->
+        <section class="contact-cta" aria-label="Заказ букета" style="padding: 40px 0;">
+            <div class="container" style="background:#fff; border-radius: 8px; padding: 24px;">
+                <h2 style="font-family:'Playfair Display', serif; color: var(--accent-color); margin-bottom: 8px;">
+                    Хотите заказать букет?
+                </h2>
+                <p style="color: var(--light-text); margin-bottom: 16px;">
+                    Оставьте заявку, и наш флорист подберет для вас идеальный вариант
+                </p>
+                <button class="btn" type="button" onclick="document.getElementById('order-call-btn').click()">
+                    Оставить заявку
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модалка “Заказать звонок” -->
+    <div class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close" type="button" aria-label="Закрыть">&times;</button>
+            <div class="modal-content">
+                <h3 id="modal-title">Заказать звонок</h3>
+                <form id="callback-form">
+                    <div class="form-group">
+                        <label for="cb-name">Имя</label>
+                        <input id="cb-name" name="name" type="text" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cb-phone">Телефон</label>
+                        <input id="cb-phone" name="phone" type="tel" required />
+                    </div>
+
+                    <button class="btn" type="submit">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Просмотр изображений -->
+    <div class="image-modal-overlay" aria-hidden="true">
+        <div class="image-modal" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+            <button class="image-modal-close modal-close" type="button" aria-label="Закрыть">&times;</button>
+            <div class="image-modal-content">
+                <button class="image-prev" type="button" aria-label="Предыдущее изображение">&#10094;</button>
+                <img class="modal-image" src="" alt="">
+                <button class="image-next" type="button" aria-label="Следующее изображение">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="scroll-to-top" type="button" aria-label="Наверх">↑</button>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">© Floral Joy, 2025</div>
+        </div>
+    </footer>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="quick-view-overlay" id="quick-view-overlay" aria-hidden="true">
+        <div class="quick-view-modal" role="dialog" aria-modal="true" aria-label="Быстрый просмотр">
+            <button class="quick-view-close" type="button" aria-label="Закрыть">×</button>
+
+            <div class="quick-view-body">
+                <img class="quick-view-image" src="" alt="">
+
+                <div class="quick-view-info">
+                    <h3 class="quick-view-title"></h3>
+                    <p class="quick-view-price"></p>
+                    <div class="quick-view-actions">
+                        <button class="btn quick-view-add" type="button">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

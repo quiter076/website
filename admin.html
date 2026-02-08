@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Floral Joy — Админ‑панель</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+            background: #f9f7f4
+        }
+
+        .admin-sidebar {
+            background: #2c3e50;
+            color: #fff;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 18px 14px;
+            overflow: auto
+        }
+
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px
+        }
+
+        .admin-brand a {
+            color: #fff;
+            text-decoration: none;
+            font-family: "Playfair Display", serif;
+            font-size: 20px
+        }
+
+        .admin-brand a span {
+            color: #e67e22
+        }
+
+        .admin-logout {
+            color: #fff;
+            text-decoration: none;
+            opacity: .9
+        }
+
+        .admin-nav {
+            margin-top: 14px
+        }
+
+        .admin-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .admin-nav li a {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: #fff;
+            text-decoration: none;
+            background: rgba(255, 255, 255, .06)
+        }
+
+        .admin-nav li.active a {
+            background: rgba(230, 126, 34, .25)
+        }
+
+        .admin-main {
+            padding: 20px
+        }
+
+        .admin-section {
+            display: none
+        }
+
+        .admin-section.active {
+            display: block
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(180px, 1fr));
+            gap: 14px;
+            margin: 14px 0 18px
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+            padding: 14px
+        }
+
+        .card .label {
+            color: #666;
+            font-size: 14px
+        }
+
+        .card .value {
+            font-size: 26px;
+            font-weight: 700;
+            margin-top: 6px;
+            color: #2c3e50
+        }
+
+        .admin-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin: 12px 0
+        }
+
+        .admin-toolbar input,
+        .admin-toolbar select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fff
+        }
+
+        .admin-toolbar .btn {
+            width: auto;
+            max-width: none
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .08)
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            vertical-align: top
+        }
+
+        .admin-table th {
+            background: #2c3e50;
+            color: #fff;
+            font-weight: 600
+        }
+
+        .admin-table tr:last-child td {
+            border-bottom: none
+        }
+
+        .admin-table img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #f1f1f1
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            background: #eee
+        }
+
+        .badge-new {
+            background: #e67e22;
+            color: #fff
+        }
+
+        .badge-done {
+            background: #2c5f2d;
+            color: #fff
+        }
+
+        .badge-cancel {
+            background: #c0392b;
+            color: #fff
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .btn-small {
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer
+        }
+
+        .btn-edit {
+            background: #eaeaea
+        }
+
+        .btn-del {
+            background: #f6d6d6
+        }
+
+        .btn-view {
+            background: #d9ecff
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 5000
+        }
+
+        .modal-backdrop.active {
+            display: flex
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 720px;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 15px 60px rgba(0, 0, 0, .35);
+            padding: 16px;
+            position: relative;
+            max-height: 90vh;
+            overflow: auto
+        }
+
+        .modal-box h3 {
+            margin: 0 0 12px
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            border: none;
+            background: transparent;
+            font-size: 28px;
+            cursor: pointer;
+            color: #666
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .grid .full {
+            grid-column: 1/-1
+        }
+
+        .grid label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px
+        }
+
+        .grid input,
+        .grid textarea,
+        .grid select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px
+        }
+
+        .muted {
+            color: #777
+        }
+
+        @media (max-width: 900px) {
+            .admin-layout {
+                grid-template-columns: 1fr
+            }
+
+            .admin-sidebar {
+                position: relative;
+                height: auto
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media (max-width: 520px) {
+            .cards {
+                grid-template-columns: 1fr
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <a href="index.html" class="logo"><span>Floral</span> Joy</a>
+                <a href="#" class="admin-logout" id="admin-logout">Выйти</a>
+            </div>
+
+            <nav class="admin-nav">
+                <ul>
+                    <li class="active"><a href="#dashboard">Главная</a></li>
+                    <li><a href="#products">Товары</a></li>
+                    <li><a href="#orders">Заказы</a></li>
+                    <li><a href="#clients">Клиенты</a></li>
+                    <li><a href="#analytics">Аналитика</a></li>
+                    <li><a href="#settings">Настройки</a></li>
+                </ul>
+            </nav>
+
+            <p class="muted" style="margin-top:14px">Данные хранятся в localStorage: <b>products</b>, <b>orders</b>,
+                <b>clients</b>.</p>
+        </aside>
+
+        <main class="admin-main">
+            <!-- DASHBOARD -->
+            <section class="admin-section active" id="dashboard">
+                <h1>Панель управления</h1>
+
+                <div class="cards">
+                    <div class="card">
+                        <div class="label">Всего товаров</div>
+                        <div class="value" id="stat-products">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="label">Новых заказов</div>
+                        <div class="value" id="stat-orders-new">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="label">Клиентов</div>
+                        <div class="value" id="stat-clients">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="label">Выручка</div>
+                        <div class="value" id="stat-revenue">0 ₽</div>
+                    </div>
+                </div>
+
+                <h3>Последние заказы</h3>
+                <table class="admin-table" style="margin-bottom:16px">
+                    <thead>
+                        <tr>
+                            <th>Номер</th>
+                            <th>Дата</th>
+                            <th>Клиент</th>
+                            <th>Телефон</th>
+                            <th>Сумма</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboard-orders-tbody">
+                        <tr>
+                            <td colspan="6" class="muted">Нет данных</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Новые клиенты</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Имя</th>
+                            <th>Телефон</th>
+                            <th>Email</th>
+                            <th>Город</th>
+                            <th>Заказов</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboard-clients-tbody">
+                        <tr>
+                            <td colspan="5" class="muted">Нет данных</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- PRODUCTS -->
+            <section class="admin-section" id="products">
+                <h1>Товары</h1>
+
+                <div class="admin-toolbar">
+                    <button class="btn" id="product-add-btn" type="button">Добавить товар</button>
+                    <input id="product-search" type="text" placeholder="Поиск по названию..." />
+                    <select id="category-filter">
+                        <option value="all">Все категории</option>
+                    </select>
+                    <select id="status-filter">
+                        <option value="all">Все статусы</option>
+                        <option value="active">Активен</option>
+                        <option value="inactive">Неактивен</option>
+                    </select>
+                    <button class="btn btn-secondary" id="product-export-btn" type="button">Экспорт JSON</button>
+                    <button class="btn btn-secondary" id="product-import-btn" type="button">Импорт JSON</button>
+                    <button class="btn btn-danger" id="product-wipe-btn" type="button">Удалить все товары</button>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Фото</th>
+                            <th>Товар</th>
+                            <th>Категория</th>
+                            <th>Цена</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <tr>
+                            <td colspan="6" class="muted">Нет товаров</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- ORDERS -->
+            <section class="admin-section" id="orders">
+                <h1>Заказы</h1>
+
+                <div class="admin-toolbar">
+                    <input id="orders-search" type="text" placeholder="Поиск: номер / телефон / имя..." />
+                    <select id="orders-status-filter">
+                        <option value="all">Все статусы</option>
+                        <option value="Новый">Новый</option>
+                        <option value="В работе">В работе</option>
+                        <option value="Доставлен">Доставлен</option>
+                        <option value="Отменен">Отменен</option>
+                    </select>
+                    <button class="btn btn-danger" id="orders-wipe-btn" type="button">Удалить все заказы</button>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Номер</th>
+                            <th>Дата</th>
+                            <th>Клиент</th>
+                            <th>Телефон</th>
+                            <th>Адрес</th>
+                            <th>Сумма</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-tbody">
+                        <tr>
+                            <td colspan="8" class="muted">Нет заказов</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- CLIENTS -->
+            <section class="admin-section" id="clients">
+                <h1>Клиенты</h1>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Имя</th>
+                            <th>Телефон</th>
+                            <th>Email</th>
+                            <th>Город</th>
+                            <th>Заказов</th>
+                            <th>Обновлен</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clients-tbody">
+                        <tr>
+                            <td colspan="6" class="muted">Нет клиентов</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- ANALYTICS -->
+            <section class="admin-section" id="analytics">
+                <h1>Аналитика</h1>
+                <p class="muted">Можно строить статистику по localStorage ключу <b>orders</b> (выручка, средний чек и
+                    т.д.).</p>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="admin-section" id="settings">
+                <h1>Настройки</h1>
+                <div class="card" style="max-width:640px">
+                    <div class="label">Пароль админки (localStorage)</div>
+                    <p class="muted" style="margin:8px 0 12px">По умолчанию: <b>1234</b>.</p>
+                    <div class="admin-toolbar" style="margin:0">
+                        <input id="admin-new-pass" type="password" placeholder="Новый пароль" />
+                        <button class="btn" id="admin-save-pass" type="button">Сохранить</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PRODUCT MODAL -->
+    <div class="modal-backdrop" id="product-modal" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-label="Товар">
+            <button class="modal-close" id="product-modal-close" type="button" aria-label="Закрыть">×</button>
+            <h3 id="product-modal-title">Товар</h3>
+
+            <form id="product-form">
+                <div class="grid">
+                    <div>
+                        <label>ID (уникальный)</label>
+                        <input id="p-id" placeholder="например 101" />
+                    </div>
+                    <div>
+                        <label>Цена (число)</label>
+                        <input id="p-price" placeholder="например 2000" />
+                    </div>
+
+                    <div class="full">
+                        <label>Название</label>
+                        <input id="p-title" placeholder="Название товара" required />
+                    </div>
+
+                    <div class="full">
+                        <label>Категория</label>
+                        <input id="p-category" placeholder="например bouquet / box / wedding" />
+                    </div>
+
+                    <div class="full">
+                        <label>Картинка (путь или dataURL)</label>
+                        <input id="p-image" placeholder="img/products/xxx.jpg" />
+                    </div>
+
+                    <div class="full">
+                        <label>Описание</label>
+                        <textarea id="p-desc" rows="3" placeholder="Описание товара"></textarea>
+                    </div>
+
+                    <div class="full">
+                        <label>Статус</label>
+                        <select id="p-status">
+                            <option value="active">Активен</option>
+                            <option value="inactive">Неактивен</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-toolbar" style="margin-top:12px">
+                    <button class="btn" type="submit" id="product-save-btn">Сохранить</button>
+                    <button class="btn btn-secondary" type="button" id="product-clear-btn">Очистить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ORDER MODAL -->
+    <div class="modal-backdrop" id="order-modal" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-label="Заказ">
+            <button class="modal-close" id="order-modal-close" type="button" aria-label="Закрыть">×</button>
+            <h3>Заказ</h3>
+            <div id="order-modal-body" class="muted">Нет данных</div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

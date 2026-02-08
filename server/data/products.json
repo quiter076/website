@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "name": "Осенний букет",
+        "price": 1000,
+        "category": "Тест",
+        "image": "img/products/bouquet1.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Букет <Подсолнухи>",
+        "price": 2000,
+        "category": "Летние",
+        "image": "img/products/bouquet2.jpg"
+    },
+    {
+        "id": 3,
+        "name": "Букет <Черный дракон>",
+        "price": 3000,
+        "category": "Тест",
+        "image": "img/products/bouquet3.jpg"
+    }
+]
